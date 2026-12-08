@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+/* SINGLE PAGE SCROLL */
+
+html, body {
+    margin: 0;
+    height: auto;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+}
+
+.booking,
+.layout,
+.client,
+.details,
+#bookingForm {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #333;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+}
+
+.booking {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 30px 20px 45px;
+}
+
+h1,
+h2 {
+    font-family: Georgia, serif;
+    font-weight: normal;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 0 0 35px;
+}
+
+h2 {
+    font-size: 22px;
+    margin: 0 0 26px;
+}
+
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    border: none;
+    background: transparent;
+    padding: 0;
+    margin: 0 0 24px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.back:hover {
+    text-decoration: underline;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(270px, 1fr);
+    gap: 55px;
+}
+
+.login {
+    background: #f6f6f6;
+    padding: 18px 14px;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+.login a {
+    color: inherit;
+}
+
+.field {
+    margin-bottom: 24px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.two-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    border: 1px solid #444;
+    border-radius: 0;
+    background: white;
+    padding: 12px;
+    font: inherit;
+    color: #333;
+}
+
+input {
+    height: 45px;
+}
+
+textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+select {
+    height: 46px;
+    cursor: pointer;
+}
+
+.details h2 {
+    margin-bottom: 18px;
+}
+
+.line {
+    border: 0;
+    border-top: 1px solid #ddd;
+    margin: 20px 0;
+}
+
+.service {
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.small {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.duration-field {
+    margin-top: 8px;
+}
+
+.duration-field label {
+    display: block;
+    margin-bottom: 10px;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 16px 0;
+}
+
+.price {
+    font-size: 19px;
+}
+
+.discount {
+    color: #ff0000;
+    font-size: 13px;
+    margin: 8px 0;
+}
+
+.note {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 26px 0;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #555;
+    background: white;
+    color: #333;
+    font: inherit;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.verification {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 12px 0;
+    color: #555;
+}
+
+.verification.error {
+    color: #a52a2a;
+}
+
+.verification.success {
+    color: #ff0000;
+}
+
+/* MOBILE LAYOUT */
+
+@media (max-width: 700px) {
+
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .two-fields {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    h1 {
+        margin-bottom: 25px;
+    }
+
+    .booking {
+        padding: 20px 15px;
+    }
+
+    input,
+    textarea,
+    select {
+        font-size: 16px;
+    }
+
+    button,
+    input,
+    select,
+    textarea,
+    a {
+        touch-action: manipulation;
+    }
+
+    /* MOBILE BACK BUTTON FIX */
+
+    #backButton {
+        position: relative;
+        z-index: 100;
+        min-height: 44px;
+        min-width: 80px;
+        padding: 10px 12px 10px 0;
+        pointer-events: auto;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="booking">
+
+    <button
+        type="button"
+        class="back"
+        id="backButton"
+    >
+        ← Back
+    </button>
+
+    <h1>Booking Form</h1>
+
+    <div class="layout">
+
+        <div class="client">
+
+            <div class="login">
+                Have an account?
+                <a href="#" id="loginLink">Log in</a>
+            </div>
+
+            <h2>Client Details</h2>
+
+            <form id="bookingForm">
+
+                <div class="two-fields">
+
+                    <div class="field">
+
+                        <label for="clientName">
+                            Name *
+                        </label>
+
+                        <input
+                            id="clientName"
+                            name="name"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="field">
+
+                        <label for="clientEmail">
+                            Email *
+                        </label>
+
+                        <input
+                            id="clientEmail"
+                            name="email"
+                            type="email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="clientPhone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        id="clientPhone"
+                        name="phone"
+                        type="tel"
+                        placeholder="+44"
+                    >
+
+                </div>
+
+                <div class="field">
+
+                    <label for="clientMessage">
+                        Add your message
+                    </label>
+
+                    <textarea
+                        id="clientMessage"
+                        name="message"
+                    ></textarea>
+
+                </div>
+
+                <div
+                    class="field duration-field"
+                    id="durationField"
+                    style="display:none"
+                >
+
+                    <label
+                        for="durationSelect"
+                        id="durationLabel"
+                    >
+                        Select Duration
+                    </label>
+
+                    <select id="durationSelect"></select>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="details">
+
+            <h2>Booking Details</h2>
+
+            <hr class="line">
+
+            <div
+                class="service"
+                id="serviceName"
+            >
+                Back Massage
+            </div>
+
+            <div id="bookingDate">
+                21 November 2026 at 12:45
+            </div>
+
+            <p class="small">
+
+                Quetzal Studio - 125 Dulwich Road,<br>
+                Herne Hill, London, SE24 0NG<br>
+
+                <span id="staffName">
+                    —
+                </span><br>
+
+                <span id="duration">
+                    —
+                </span>
+
+            </p>
+
+            <hr class="line">
+
+            <div>Payment Details</div>
+
+            <div class="total">
+
+                <span>Subtotal</span>
+
+                <span id="subtotalPrice">
+                    —
+                </span>
+
+            </div>
+
+            <div
+                class="discount"
+                id="discountText"
+                style="display:none"
+            >
+                Siuzanna discount −20%
+            </div>
+
+            <hr class="line">
+
+            <div class="total">
+
+                <span>Total</span>
+
+                <span
+                    class="price"
+                    id="totalPrice"
+                >
+                    —
+                </span>
+
+            </div>
+
+            <p
+                class="verification"
+                id="priceVerification"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+            <hr class="line">
+
+            <p class="note">
+                By completing your booking, you agree
+                to receive related phone notifications.
+            </p>
+
+            <button
+                type="button"
+                id="bookNowButton"
+                disabled
+            >
+                Pay Now
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// ==========================================
+// SERVICE AND STAFF IDS
+// ==========================================
+
+const DEEP_TISSUE_ID =
+    "d41bf996-d58b-45c4-bad8-9441c14764b8";
+
+const BACK_MASSAGE_ID =
+    "e5378174-496b-4dac-8131-d6bbde138f03";
+
+const SIUZANNA_ID =
+    "57f113da-9e4d-42f0-b0a6-1d3dc447684d";
+
+const VITALIIA_ID =
+    "92ddbb2b-7a63-4120-a2f6-2023e102e8a9";
+
+// ==========================================
+// STATE
+// ==========================================
+
+const state = {
+
+    serviceId: "",
+    serviceName: "",
+    resourceId: "",
+    staffName: "",
+    startDate: "",
+    endDate: "",
+    durationMinutes: null,
+
+    bookingDataReceived: false,
+
+    preview: null,
+    previewStatus: "idle",
+    previewError: "",
+    checkoutStatus: ""
+
+};
+
+const $ = id => document.getElementById(id);
+
+const formatPrice = n =>
+    "£" + Number(n).toFixed(2);
+
+// ==========================================
+// DATE FORMATTING
+// ==========================================
+
+function formatLondonDate(value) {
+
+    const match = String(value || "").match(
+        /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/
+    );
+
+    if (!match) {
+        return "Date to be confirmed";
+    }
+
+    const date = new Date(
+        Date.UTC(
+            +match[1],
+            +match[2] - 1,
+            +match[3]
+        )
+    );
+
+    const dateText = new Intl.DateTimeFormat(
+        "en-GB",
+        {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+            timeZone: "UTC"
+        }
+    ).format(date);
+
+    return dateText +
+        " at " +
+        match[4] +
+        ":" +
+        match[5];
+
+}
+
+// ==========================================
+// VERIFICATION MESSAGE
+// ==========================================
+
+function setVerification(text, status = "") {
+
+    const el = $("priceVerification");
+
+    el.textContent = text;
+
+    el.className =
+        "verification" +
+        (
+            status === "error"
+                ? " error"
+                : status === "success"
+                    ? " success"
+                    : ""
+        );
+
+}
+
+// ==========================================
+// DURATION OPTIONS
+// ==========================================
+
+function updateDurationOptions() {
+
+    const field = $("durationField");
+
+    const select = $("durationSelect");
+
+    select.innerHTML = "";
+
+    if (state.serviceId !== DEEP_TISSUE_ID) {
+
+        field.style.display = "none";
+
+        return;
+
+    }
+
+    field.style.display = "block";
+
+    $("durationLabel").textContent =
+        "Select Duration for Deep Tissue Massage";
+
+    const options = {
+
+        60: 70,
+        75: 77,
+        90: 95
+
+    };
+
+    for (const minutes of [60, 75, 90]) {
+
+        const option =
+            document.createElement("option");
+
+        option.value = String(minutes);
+
+        option.textContent =
+            minutes +
+            " min — " +
+            formatPrice(options[minutes]);
+
+        select.appendChild(option);
+
+    }
+
+    if (
+        ![60, 75, 90].includes(
+            Number(state.durationMinutes)
+        )
+    ) {
+
+        state.durationMinutes = 90;
+
+    }
+
+    select.value =
+        String(state.durationMinutes);
+
+}
+
+// ==========================================
+// RENDER BOOKING FORM
+// ==========================================
+
+function renderForm() {
+
+    const knownName =
+        state.serviceId === DEEP_TISSUE_ID
+            ? "Deep Tissue Massage"
+            : state.serviceId === BACK_MASSAGE_ID
+                ? "Back Massage"
+                : "";
+
+    $("serviceName").textContent =
+        state.serviceName ||
+        knownName ||
+        "Loading service…";
+
+    $("staffName").textContent =
+        state.resourceId === SIUZANNA_ID
+            ? "Siuzanna"
+            : state.resourceId === VITALIIA_ID
+                ? "Vitaliia"
+                : state.staffName || "—";
+
+    $("bookingDate").textContent =
+        formatLondonDate(state.startDate);
+
+    $("duration").textContent =
+        state.durationMinutes
+            ? state.durationMinutes + " min"
+            : "Duration to be confirmed";
+
+    const valid =
+        state.bookingDataReceived &&
+        state.previewStatus === "valid" &&
+        !!state.preview;
+
+    $("bookNowButton").disabled =
+        !valid ||
+        state.checkoutStatus === "checking";
+
+    const discountEl = $("discountText");
+
+    discountEl.style.display = "none";
+
+    if (!valid) {
+
+        $("subtotalPrice").textContent = "—";
+
+        $("totalPrice").textContent = "—";
+
+        if (state.previewStatus === "loading") {
+
+            setVerification(
+                "Checking availability and price…"
+            );
+
+        } else if (
+            state.previewStatus === "error"
+        ) {
+
+            setVerification(
+                state.previewError ||
+                "Price verification failed.",
+                "error"
+            );
+
+        } else {
+
+            setVerification(
+                "Waiting for server price verification…"
+            );
+
+        }
+
+        return;
+
+    }
+
+    const {
+        subtotal,
+        discount,
+        total
+    } = state.preview;
+
+    $("subtotalPrice").textContent =
+        formatPrice(subtotal);
+
+    $("totalPrice").textContent =
+        formatPrice(total);
+
+    if (discount > 0) {
+
+        discountEl.style.display = "block";
+
+        discountEl.textContent =
+            "Discount −" +
+            formatPrice(discount);
+
+    }
+
+    if (state.checkoutStatus !== "") {
+
+        return;
+
+    }
+
+    setVerification(
+        "Price and time verified by server. Continue to secure Wix Checkout.",
+        "success"
+    );
+
+}
+
+// ==========================================
+// UPDATE BOOKING DATA
+// ==========================================
+
+function updateForm(data) {
+
+    if (
+        !data ||
+        typeof data !== "object"
+    ) {
+
+        return;
+
+    }
+
+    const oldKey = [
+
+        state.serviceId,
+        state.resourceId,
+        state.startDate,
+        state.endDate
+
+    ].join("|");
+
+    const nextKey = [
+
+        data.serviceId,
+        data.resourceId,
+        data.startDate,
+        data.endDate
+
+    ].join("|");
+
+    const changed =
+        oldKey !== nextKey;
+
+    const oldDuration =
+        Number(state.durationMinutes);
+
+    Object.assign(state, data);
+
+    state.bookingDataReceived = Boolean(
+
+        state.serviceId &&
+        state.resourceId &&
+        state.startDate &&
+        state.endDate
+
+    );
+
+    if (
+        !changed &&
+        oldDuration &&
+        state.serviceId === DEEP_TISSUE_ID
+    ) {
+
+        state.durationMinutes =
+            oldDuration;
+
+    }
+
+    if (changed) {
+
+        state.preview = null;
+
+        state.previewStatus = "idle";
+
+        state.checkoutStatus = "";
+
+    }
+
+    updateDurationOptions();
+
+    renderForm();
+
+    if (
+        changed &&
+        state.serviceId === DEEP_TISSUE_ID
+    ) {
+
+        window.parent.postMessage({
+
+            type: "BOOKING_DURATION_CHANGED",
+
+            durationMinutes:
+                Number(state.durationMinutes)
+
+        }, "*");
+
+    }
+
+}
+
+// ==========================================
+// RECEIVE MESSAGES FROM WIX VELO
+// ==========================================
+
+window.addEventListener("message", event => {
+
+    const message = event.data;
+
+    if (
+        !message ||
+        typeof message.type !== "string"
+    ) {
+
+        return;
+
+    }
+
+    // BOOKING DATA
+
+    if (message.type === "BOOKING_DATA") {
+
+        updateForm(message.payload || {});
+
+        return;
+
+    }
+
+    // PRICE VERIFICATION LOADING
+
+    if (
+        message.type === "CHECKOUT_PREVIEW_LOADING"
+    ) {
+
+        const payload = message.payload || {};
+
+        if (
+            Number(payload.durationMinutes) !==
+            Number(state.durationMinutes)
+        ) {
+
+            return;
+
+        }
+
+        state.preview = null;
+
+        state.previewStatus = "loading";
+
+        renderForm();
+
+        return;
+
+    }
+
+    // PRICE VERIFICATION RESULT
+
+    if (
+        message.type === "CHECKOUT_PREVIEW_RESULT"
+    ) {
+
+        const payload = message.payload || {};
+
+        if (
+            Number(payload.durationMinutes) !==
+            Number(state.durationMinutes)
+        ) {
+
+            return;
+
+        }
+
+        if (
+            typeof payload.serviceName === "string" &&
+            payload.serviceName.trim()
+        ) {
+
+            state.serviceName =
+                payload.serviceName.trim();
+
+        }
+
+        const validAmounts = [
+
+            payload.subtotal,
+            payload.discount,
+            payload.total
+
+        ].every(n =>
+
+            typeof n === "number" &&
+            Number.isFinite(n) &&
+            n >= 0
+
+        );
+
+        if (
+            payload.valid === true &&
+            validAmounts &&
+            payload.currency === "GBP"
+        ) {
+
+            state.preview = payload;
+
+            state.previewStatus = "valid";
+
+            state.previewError = "";
+
+        } else {
+
+            state.preview = null;
+
+            state.previewStatus = "error";
+
+            state.previewError =
+                payload.message ||
+                "Price or availability could not be verified.";
+
+        }
+
+        renderForm();
+
+        return;
+
+    }
+
+    // CHECKOUT STATUS
+
+    if (
+
+        message.type === "BOOKING_CHECKOUT_STATUS" ||
+
+        message.type === "BOOKING_CHECKOUT_RESPONSE"
+
+    ) {
+
+        const payload = message.payload || {};
+
+        state.checkoutStatus =
+            payload.status || "";
+
+        renderForm();
+
+        setVerification(
+
+            payload.message ||
+            "Opening secure checkout…",
+
+            payload.status === "error"
+                ? "error"
+                : payload.status === "verified"
+                    ? "success"
+                    : ""
+
+        );
+
+        return;
+
+    }
+
+});
+
+// ==========================================
+// DURATION CHANGE
+// ==========================================
+
+$("durationSelect").addEventListener(
+    "change",
+    event => {
+
+        const minutes =
+            Number(event.target.value);
+
+        if (
+            ![60, 75, 90].includes(minutes)
+        ) {
+
+            return;
+
+        }
+
+        state.durationMinutes = minutes;
+
+        state.preview = null;
+
+        state.previewStatus = "loading";
+
+        renderForm();
+
+        window.parent.postMessage({
+
+            type: "BOOKING_DURATION_CHANGED",
+
+            durationMinutes: minutes
+
+        }, "*");
+
+    }
+);
+
+// ==========================================
+// PAY NOW BUTTON
+// ==========================================
+
+$("bookNowButton").addEventListener(
+    "click",
+    () => {
+
+        if (
+            !$("bookingForm").reportValidity()
+        ) {
+
+            return;
+
+        }
+
+        if (
+
+            !state.bookingDataReceived ||
+
+            state.previewStatus !== "valid" ||
+
+            !state.preview
+
+        ) {
+
+            return;
+
+        }
+
+        $("bookNowButton").disabled = true;
+
+        state.checkoutStatus = "checking";
+
+        setVerification(
+            "Checking booking before checkout…"
+        );
+
+        window.parent.postMessage({
+
+            type: "BOOKING_CHECKOUT_REQUEST",
+
+            payload: {
+
+                serviceId: state.serviceId,
+
+                resourceId: state.resourceId,
+
+                startDate: state.startDate,
+
+                endDate: state.endDate,
+
+                durationMinutes:
+                    Number(state.durationMinutes),
+
+                client: {
+
+                    name:
+                        $("clientName").value.trim(),
+
+                    email:
+                        $("clientEmail").value.trim(),
+
+                    phone:
+                        $("clientPhone").value.trim(),
+
+                    message:
+                        $("clientMessage").value.trim()
+
+                }
+
+            }
+
+        }, "*");
+
+    }
+);
+
+// ==========================================
+// BACK BUTTON — MOBILE AND DESKTOP
+// ==========================================
+
+const backButton = $("backButton");
+
+let lastBackAction = -Infinity;
+
+function handleBackAction(event) {
+
+    event.preventDefault();
+
+    event.stopPropagation();
+
+    const now = performance.now();
+
+    // Prevent duplicate navigation
+
+    if (now - lastBackAction < 800) {
+
+        return;
+
+    }
+
+    lastBackAction = now;
+
+    window.parent.postMessage({
+
+        type: "BOOKING_GO_BACK"
+
+    }, "*");
+
+}
+
+// Mobile touch
+
+backButton.addEventListener(
+
+    "touchend",
+
+    handleBackAction,
+
+    { passive: false }
+
+);
+
+// Desktop click and keyboard activation
+
+backButton.addEventListener(
+
+    "click",
+
+    handleBackAction
+
+);
+
+// ==========================================
+// LOGIN AND FORM EVENTS
+// ==========================================
+
+$("loginLink").addEventListener(
+    "click",
+    event => event.preventDefault()
+);
+
+$("bookingForm").addEventListener(
+    "submit",
+    event => event.preventDefault()
+);
+
+// ==========================================
+// INITIALIZATION
+// ==========================================
+
+renderForm();
+
+window.parent.postMessage({
+
+    type: "BOOKING_FORM_READY"
+
+}, "*");
+
+</script>
+
+</body>
+</html>
